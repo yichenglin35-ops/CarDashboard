@@ -16,7 +16,7 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Unzip
-        run: rm -rf app && unzip -o CarDashboard-V17.zip
+        run: rm -rf app && unzip -o $(ls CarDashboard-V*.zip | sort -V | tail -1)
       - name: Build
         run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
